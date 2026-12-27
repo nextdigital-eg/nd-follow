@@ -222,8 +222,11 @@ body{background:#f7f2e8}
   </footer>
 </main>
 
+<script src="license-lite.js"></script>
 <script>
 (function () {
+  if (window.Lic) Lic.init({ product: 'follow', trialDays: 7 });
+
   'use strict';
   var GREET = {
     friendly: ['أهلاً،', 'مساء الخير،', 'إزيك؟'],
@@ -317,6 +320,7 @@ body{background:#f7f2e8}
   }
 
   function copyText(text, btn) {
+    if (window.Lic && Lic.locked()) { Lic.showLock(); return; }
     var label = btn.getAttribute('data-label') || btn.textContent;
     btn.setAttribute('data-label', label);
     var done = function () { btn.textContent = 'اتنسخ ✓'; btn.classList.add('copied'); setTimeout(function () { btn.textContent = label; btn.classList.remove('copied'); }, 1600); };
@@ -332,6 +336,7 @@ body{background:#f7f2e8}
   }
 
   function doPrint() {
+    if (window.Lic && Lic.locked()) { Lic.showLock(); return; }
     if (!last) render(build(readForm()));
     window.print();
   }

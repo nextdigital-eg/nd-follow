@@ -12,7 +12,7 @@
 (function (global) {
   'use strict';
 
-  var LIC_PUB = 'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEMvrv67YEY81UWqR017UHOZ3WBxh5MHjz0BvFrzp0Kw00W2RJ9kdwehxhyEXrNTKUKF5FQY7wGufv5WDPVrDm/w==';
+  var LIC_PUB = 'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAExn-g-TYcv7sNEQna_y5RYfxXUHJ5LGN7QTAKkquV3fclwZlpyrqDJHRYcQiv8ssJFyY25JrL4agSPhrWnmSPYg';
   var WA = 'https://wa.me/201041665487';
   var K = {
     trial: 'lic.trial',

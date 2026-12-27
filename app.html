@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رسائل المتابعة — التطبيق</title>
+<meta name="description" content="تطبيق بيكتبلك ٧ رسائل واتساب لكل مراحل الأوردر: تأكيد، قبل الشحن، التسليم، بعد التسليم، تقييم، عميل مش بيرد، ومرتجع. جاهزة للنسخ، على موبايلك، من غير حساب.">
+<meta property="og:title" content="رسائل المتابعة — ٧ رسائل بتحوّل الأوردر لتسليم">
+<meta property="og:description" content="كل مرحلة في الأوردر ليها رسالة: تأكيد، قبل الشحن، التسليم، بعد التسليم، تقييم، عميل مش بيرد، ومرتجع. جاهزة للنسخ في ثانية.">
+<style>
+:root{
+  --ink:#13202e;--ink2:#38495f;--muted:#6c7d93;--bg:#f4f7fa;--card:#fff;
+  --brand:#0f2f4a;--brand2:#1b5fa8;--line:#e0e7ee;--soft:#e9f1fa;
+  --ok:#0d6b4f;--ok-soft:#e5f4ee;--warn:#a45a00;--bad:#a52218;
+  --r:16px;--ff:system-ui,-apple-system,"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--ff)}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+a{color:var(--brand2)}
+
+.top{background:var(--brand);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:56px}
+.brand{color:#fff;text-decoration:none;font-weight:800;font-size:15.5px;white-space:nowrap}
+.top .pill{margin-inline-start:auto;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;text-decoration:none;font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:999px;white-space:nowrap}
+
+.hero{padding:26px 0 6px}
+.hero h1{font-size:30px;line-height:1.35;margin:0 0 10px;letter-spacing:-.4px}
+.hero p{margin:0 0 14px;color:var(--ink2);font-size:16px}
+.badges{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.badge{font-size:12px;font-weight:700;color:var(--brand);background:var(--soft);border:1px solid #cfe0f2;border-radius:999px;padding:5px 11px}
+.price{display:flex;align-items:baseline;gap:9px;margin:4px 0 14px}
+.price b{font-size:30px;font-weight:800;letter-spacing:-.5px}
+.price span{font-size:13px;color:var(--muted)}
+.cta{display:flex;gap:9px;flex-wrap:wrap}
+.cta a{flex:1;min-width:150px;text-align:center;text-decoration:none;font-weight:800;font-size:15px;padding:14px 16px;border-radius:13px;background:var(--brand);color:#fff}
+.cta a.ghost{background:#fff;color:var(--brand);border:1px solid var(--line)}
+
+.sec{padding:22px 0 4px}
+.sec h2{font-size:21px;margin:0 0 4px;letter-spacing:-.2px}
+.sec .lead{margin:0 0 14px;color:var(--ink2);font-size:15px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px;margin-bottom:12px;box-shadow:0 1px 2px rgba(19,32,46,.04)}
+
+/* التطبيق */
+.app{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 28px rgba(19,32,46,.08);overflow:hidden}
+.app-top{background:var(--brand);color:#fff;padding:11px 14px;display:flex;align-items:center;gap:8px}
+.app-top b{font-size:13.5px}
+.app-top span{margin-inline-start:auto;font-size:11px;color:#b9cde2}
+.app-body{padding:14px}
+.fld{display:block;margin-bottom:11px}
+.fld>span{display:block;font-size:12.5px;font-weight:800;color:var(--ink2);margin-bottom:5px}
+.fld>span em{font-weight:400;font-style:normal;color:var(--muted);font-size:11.5px}
+.fld input,.fld select{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;font:inherit;font-size:14.5px;color:var(--ink);background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.tones{display:flex;gap:6px}
+.tone{flex:1;border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:11px;padding:9px 4px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.tone.on{background:var(--soft);border-color:#9dbde6;color:var(--brand2)}
+.btn{width:100%;border:0;border-radius:12px;padding:13px 16px;font:inherit;font-weight:800;font-size:15px;background:var(--brand);color:#fff;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--line)}
+.row{display:flex;gap:7px;margin:10px 0 2px}
+.row .btn{font-size:13px;padding:10px 8px}
+
+.msg{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:#fff}
+.msg-head{display:flex;align-items:center;gap:8px}
+.num{flex:0 0 auto;width:23px;height:23px;border-radius:50%;background:var(--soft);color:var(--brand2);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.msg-head h3{flex:1;margin:0;font-size:14.5px}
+.when{margin:3px 0 8px;font-size:11.5px;color:var(--muted);font-weight:700}
+.txt{margin:0;white-space:pre-wrap;font:14px/1.85 var(--ff);background:#f7fafc;border:1px dashed var(--line);border-radius:11px;padding:11px;color:var(--ink)}
+.why{margin:8px 0 0;font-size:12px;color:var(--muted)}
+.why b{color:var(--ink2)}
+.mini-btn{border:1px solid var(--line);background:#fff;color:var(--brand);border-radius:999px;padding:4px 11px;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.mini-btn.copied{background:var(--ok-soft);border-color:#a8d8c9;color:var(--ok)}
+
+.steps{display:flex;flex-direction:column;gap:10px}
+.step{display:flex;gap:11px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 13px}
+.step i{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-style:normal;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step div{min-width:0}
+.step b{display:block;font-size:14.5px}
+.step p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+
+.faq{background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin-bottom:10px}
+.faq details{border-bottom:1px solid #f0f4f8;padding:11px 0}
+.faq details:last-child{border-bottom:0}
+.faq summary{font-weight:800;font-size:14.5px;cursor:pointer}
+.faq p{margin:7px 0 0;font-size:13.5px;color:var(--ink2)}
+
+.final{background:var(--brand);color:#fff;border-radius:20px;padding:22px 18px;margin:24px 0 10px;text-align:center}
+.final h2{font-size:21px;margin:0 0 6px}
+.final p{margin:0 0 14px;color:#c6d8ea;font-size:14px}
+.final a{display:inline-block;background:#fff;color:var(--brand);text-decoration:none;font-weight:800;padding:13px 22px;border-radius:12px;font-size:15px}
+
+.foot{border-top:1px solid var(--line);margin-top:20px;padding:16px 0 40px;color:var(--muted);font-size:12.5px}
+.foot p{margin:0 0 4px}
+@media print{.top,.hero,.cta,.row,.final,.foot,.app-top{display:none!important}body{background:#fff}.app{box-shadow:none}}
+@media (max-width:380px){.hero h1{font-size:26px}.two{grid-template-columns:1fr}}
+</style>
+
+<style id="apponly">
+header, .hero, .sec:not(#app), .final, footer{display:none !important}
+body{background:#f7f2e8}
+.sec#app{margin-top:24px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">رسائل المتابعة</a>
+    <a class="pill" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%AF%D9%8A%D9%85%D9%88%20%D8%B1%D8%B3%D8%A7%D8%A6%D9%84%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%A8%D8%B9%D8%A9" target="_blank" rel="noopener">اطلب الديمو</a>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <h1>الأوردر بيضيع بعد ما العميل يقول «تمام»</h1>
+    <p>رسالة واحدة في كل مرحلة بتفرق أكتر من إعلان. التطبيق بيكتبلك ٧ رسائل واتساب لمراحل الأوردر كلها — ببيانات متجرك ومنتجك — جاهزة للنسخ في ثانية.</p>
+    <div class="badges">
+      <span class="badge">٧ مراحل</span>
+      <span class="badge">نسخ بضغطة</span>
+      <span class="badge">٣ نبرات كلام</span>
+      <span class="badge">بيشتغل من غير نت</span>
+      <span class="badge">مفيش حساب</span>
+    </div>
+    <div class="price"><b>750 ج.م</b><span>دفعة واحدة · مفيش اشتراك شهري</span></div>
+    <div class="cta">
+      <a href="#app">جرّبه دلوقتي</a>
+      <a class="ghost" href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%AF%D9%8A%D9%85%D9%88%20%D8%B1%D8%B3%D8%A7%D8%A6%D9%84%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%A8%D8%B9%D8%A9" target="_blank" rel="noopener">اطلب على واتساب</a>
+    </div>
+  </section>
+
+  <section class="sec" id="app">
+    <h2>جرّبه على أوردر حقيقي</h2>
+    <p class="lead">دي نسخة شغالة من التطبيق. غيّر البيانات واضغط «جهّز الرسائل» — الرسائل بتتكتب على طول.</p>
+
+    <div class="app">
+      <div class="app-top"><b>رسائل المتابعة</b><span>يعمل على جهازك</span></div>
+      <div class="app-body">
+        <div class="two">
+          <label class="fld"><span>اسم المتجر</span><input id="f-store" type="text" value="أم علي — أكل بيتي" autocomplete="off"></label>
+          <label class="fld"><span>المنتج</span><input id="f-product" type="text" value="صينية كباب ورق عنب" autocomplete="off"></label>
+        </div>
+        <div class="two">
+          <label class="fld"><span>مدة التوصيل</span>
+            <select id="f-days">
+              <option value="1-2">يوم لـ يومين</option>
+              <option value="2-4" selected>٢ لـ ٤ أيام</option>
+              <option value="4-7">٤ لـ ٧ أيام</option>
+            </select>
+          </label>
+          <label class="fld"><span>مين بيوصّل؟</span>
+            <select id="f-ship">
+              <option value="company">شركة شحن</option>
+              <option value="courier" selected>مندوب المتجر</option>
+              <option value="pickup">استلام من الفرع</option>
+            </select>
+          </label>
+        </div>
+        <div class="two">
+          <label class="fld"><span>مدة الاستبدال</span>
+            <select id="f-policy">
+              <option value="3" selected>٣ أيام</option>
+              <option value="7">أسبوع</option>
+              <option value="14">١٤ يوم</option>
+            </select>
+          </label>
+          <div class="fld"><span>نبرة الرسائل</span>
+            <div class="tones">
+              <button type="button" class="tone on" data-tone="friendly">ودود</button>
+              <button type="button" class="tone" data-tone="direct">مباشر</button>
+              <button type="button" class="tone" data-tone="short">مختصر</button>
+            </div>
+          </div>
+        </div>
+        <button class="btn" type="button" id="btn-build">جهّز الرسائل</button>
+        <div class="row">
+          <button class="btn ghost" type="button" id="btn-again">صياغة تانية</button>
+          <button class="btn ghost" type="button" id="btn-print">طباعة</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="list" style="margin-top:14px"></div>
+    <div class="row" id="allrow" hidden><button class="btn" type="button" data-copy="all" data-label="انسخ التسلسل كله">انسخ التسلسل كله</button></div>
+  </section>
+
+  <section class="sec">
+    <h2>إيه اللي بيوفر عليك</h2>
+    <p class="lead">كل مرحلة بتحل خسارة معروفة عند اللي بيبيع بالدفع عند الاستلام.</p>
+    <div class="steps">
+      <div class="step"><i>١</i><div><b>تأكيد الأوردر فورًا</b><p>الإلغاء قبل ما يبدأ، والعميل يطمن إنه في حد شايفه.</p></div></div>
+      <div class="step"><i>٢</i><div><b>رسالة قبل الشحن</b><p>عنوان غلط أو عميل مش موجود = شحنة راجعة. رسالة واحدة بتوفرها.</p></div></div>
+      <div class="step"><i>٣</i><div><b>يوم التسليم</b><p>العميل اللي عارف إن الشحنة جاية بيمسك الموبايل وبيستقبل.</p></div></div>
+      <div class="step"><i>٤</i><div><b>بعد التسليم بيوم</b><p>السؤال بعد يوم بيمنع الزعل الصامت والريفيو الوحش بعد أسبوع.</p></div></div>
+      <div class="step"><i>٥</i><div><b>طلب التقييم</b><p>أقوى إعلان عندك، وأسهل وقت تطلبه بعد ما العميل يجرّب.</p></div></div>
+      <div class="step"><i>٦</i><div><b>عميل مش بيرد</b><p>رسالة أخيرة واضحة بتقفل الأوردر المعلّق: يا استلام يا إلغاء.</p></div></div>
+      <div class="step"><i>٧</i><div><b>مرتجع أو استبدال</b><p>المرتجع اللي بيتحول استبدال بيفضل عميل، وبيكلّفك أقل.</p></div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>أسئلة بتتكرر</h2>
+    <div class="faq">
+      <details open><summary>الرسائل بتبعت لوحدها؟</summary><p>لأ. انت بتنسخها وتبعتها من رقم متجرك على واتساب. مفيش ربط بحسابك ولا أتمتة.</p></details>
+      <details><summary>بتشتغل على إيه؟</summary><p>على الموبايل أو اللابتوب من المتصفح. مفيش تحميل ولا حساب، والبيانات بتفضل على جهازك.</p></details>
+      <details><summary>نفس الرسايل لكل الأنشطة؟</summary><p>الرسائل مبنية على مراحل الأوردر نفسها، وانت بتغيّر المنتج ومدة التوصيل وطريقة الشحن والاستبدال، والصياغة بتتغير معاها.</p></details>
+      <details><summary>بتاخد وقت قد إيه؟</summary><p>دقيقة واحدة تملأ الخانات، وبعدها كل رسالة بتتنسخ بضغطة.</p></details>
+      <details><summary>السعر ليه دفعة واحدة؟</summary><p>مفيش اشتراك شهري ومفيش تجديد. تدفع مرة وتستخدم على طول.</p></details>
+    </div>
+  </section>
+
+  <section class="final">
+    <h2>ابدأ بأول ٧ رسائل النهاردة</h2>
+    <p>ابعتلنا على واتساب ونجهزلك النسخة على بيانات متجرك.</p>
+    <a href="https://wa.me/201041665487?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%AF%D9%8A%D9%85%D9%88%20%D8%B1%D8%B3%D8%A7%D8%A6%D9%84%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%A8%D8%B9%D8%A9" target="_blank" rel="noopener">اطلب الديمو على واتساب</a>
+  </section>
+
+  <footer class="foot">
+    <p>رسائل المتابعة — أداة كتابة رسائل للبائعين. بتشتغل على جهازك من غير حساب.</p>
+    <p>الرسائل قوالب: راجع أي سطر فيه وعد (استبدال/ترجيع/ميعاد) على سياستك قبل الإرسال.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var GREET = {
+    friendly: ['أهلاً،', 'مساء الخير،', 'إزيك؟'],
+    direct: ['مساء الخير.', 'تحية طيبة.', 'معاك {store}.'],
+    short: ['بسرعة:', 'رسالة سريعة:', 'ملاحظة سريعة:']
+  };
+  var CLOSE = {
+    friendly: ['لو في أي حاجة أنا موجود.', 'أي سؤال ابعتهولي وأنا أرد عليك.', 'تحت أمرك في أي وقت.'],
+    direct: ['أي تعديل قبل الشحن ينفع.', 'أي استفسار على نفس الرقم.', 'للتوضيح فقط، ومحتاج ردك.'],
+    short: ['شكراً.', 'تحت أمرك.', 'منتظر ردك.']
+  };
+  var STAGES = [
+    { key:'confirm', label:'تأكيد الأوردر', when:'فورًا بعد ما الأوردر يوصل',
+      why:'أول رسالة بتحدد العميل هيثق فيك ولا لأ. اللي بيأكد الأوردر بسرعة بيقلل الإلغاء قبل ما يبدأ.',
+      body:['أوردرك وصلني: {product}. هيتشحن خلال {days}، وهبعتلك بيانات الشحنة أول ما تطلع.',
+            'سجلت أوردرك ({product}) وبجهزه حالًا. التوصيل بياخد {days}. لو عايز تعدل العنوان أو المقاس، قولي قبل الشحن.'] },
+    { key:'beforeship', label:'قبل الشحن', when:'قبل الشحن بيوم',
+      why:'معظم المرتجعات بتيجي من عنوان غلط أو عميل مش موجود. رسالة واحدة قبل الشحن بتوفر عليك شحنة راجعة.',
+      body:['أكدلي العنوان والرقم قبل ما أشحن بكرة، عشان المندوب ميلاقش مشكلة في الوصول.',
+            'أوردرك بيتجهز للشحن بكرة ({ship}). لو مش هتكون موجود، قولي وأخلي المندوب يتصل قبل ما يجي.'] },
+    { key:'onship', label:'يوم التسليم', when:'يوم وصول الشحنة',
+      why:'العميل اللي عارف إن الشحنة جاية بيمسك الموبايل وبيستقبل. اللي مش عارف بيرفض الشحنة.',
+      body:['أوردرك في الطريق النهاردة مع {ship}. خلي الموبايل معاك، والمندوب هيتصل قبل الوصول.',
+            '{product} اتحرك وهيوصلك خلال {days}. جاهز تستلم؟ لو محتاج تأجيل قولي النهاردة.'] },
+    { key:'afterday', label:'بعد التسليم بيوم', when:'بعد التسليم بـ ٢٤ ساعة',
+      why:'السؤال بعد يوم بيمنع الزعل الصامت. العميل اللي مش عاجبه ومش بيتكلم بيكتب ريفيو وحش بعد أسبوع.',
+      body:['وصل؟ لو فيه أي حاجة مش عاجباك، قولي خلال {policy} وأنا أظبطها — الاستبدال متاح.',
+            'اطمنت إن الأوردر وصل تمام؟ لو فيه أي مشكلة في المقاس أو الخامة، عندك {policy} للاستبدال — كلّمني وأنا أحلها.'] },
+    { key:'review', label:'طلب تقييم', when:'بعد ٣ أيام من التسليم',
+      why:'التقييم أقوى إعلان عندك، وأسهل وقت تطلبه بعد ما العميل يجرّب ويبقى مبسوط.',
+      body:['لو التجربة عجبتك، ممكن تكتبلي رأيك في كومنت أو تقييم؟ بيفرق معايا جداً.',
+            'عايز رأيك بصراحة: إيه اللي عجبك وإيه اللي ممكن أحسنه؟ سطر واحد بيفرق.'] },
+    { key:'noanswer', label:'عميل مش بيرد', when:'بعد محاولتين من غير رد',
+      why:'الأوردر المعلّق بيقعد ياكل في المخزون. رسالة أخيرة واضحة بتقفل الموضوع: يا استلام يا إلغاء.',
+      body:['حاولت أكلمك مرتين ومفيش رد. أوردرك محجوز ليك لحد بكرة، وبعدها هيرجع للمخزن. تحب أأجله؟',
+            'أوردرك لسه محجوز. لو مش عايزه قولي وأنا ألغيه من غير أي مشكلة — المهم متسيبش الأوردر معلق.'] },
+    { key:'return', label:'مرتجع أو استبدال', when:'لما يطلب ترجيع',
+      why:'المرتجع اللي بيتحول استبدال بيفضل عميل. والمرتجع اللي بيتقفل بسرعة بيفضل كلام حلو عنك.',
+      body:['استلمت المرتجع. تحب أستبدله بمقاس تاني ولا ترجيع كامل؟ قولي اختيارك وأنا أنفذه في نفس اليوم.',
+            'المرتجع وصل. عندي استبدال جاهز لو تحب تجرب مقاس مختلف، أو ترجيع كامل — اختار اللي يريحك.'] }
+  ];
+  var DAYS = { '1-2':'يوم لـ يومين', '2-4':'٢ لـ ٤ أيام', '4-7':'٤ لـ ٧ أيام' };
+  var SHIPS = { company:'شركة الشحن', courier:'المندوب', pickup:'الفرع' };
+  var POLICY = { '3':'٣ أيام', '7':'أسبوع', '14':'١٤ يوم' };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var variant = 0, last = null;
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]; }); }
+  function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); }
+  function pick(a, n) { return a[((n % a.length) + a.length) % a.length]; }
+  function fill(t, d) { return t.replace(/\{(\w+)\}/g, function (m, k) { return d[k] == null ? '' : d[k]; }); }
+
+  function readForm() {
+    var t = document.querySelector('.tone.on');
+    return {
+      store: $('f-store').value.trim() || 'المتجر',
+      product: $('f-product').value.trim() || 'أوردرك',
+      days: $('f-days').value, ship: $('f-ship').value, policy: $('f-policy').value,
+      tone: t ? t.getAttribute('data-tone') : 'friendly',
+      variant: variant
+    };
+  }
+
+  function build(f) {
+    var seed = hash([f.store, f.product, f.tone, f.days, f.ship, f.policy].join('~')) + f.variant * 5;
+    var data = { store: f.store, product: f.product, days: DAYS[f.days], ship: SHIPS[f.ship], policy: POLICY[f.policy] };
+    var stages = STAGES.map(function (s, i) {
+      var g = fill(pick(GREET[f.tone], seed + i), data);
+      var body = fill(s.body[(f.variant + i) % s.body.length], data);
+      var close = fill(pick(CLOSE[f.tone], seed + i + 3), data);
+      return { key: s.key, label: s.label, when: s.when, why: s.why, text: g + '\n' + body + '\n' + close + '\n— ' + f.store };
+    });
+    return {
+      store: f.store, product: f.product, stages: stages,
+      all: stages.map(function (x) { return '— ' + x.label + ' (' + x.when + ')\n' + x.text; }).join('\n\n')
+    };
+  }
+
+  function render(o) {
+    last = o;
+    $('list').innerHTML = o.stages.map(function (s, i) {
+      return '<article class="msg" data-k="' + s.key + '">' +
+        '<div class="msg-head"><span class="num">' + (i + 1) + '</span><h3>' + esc(s.label) + '</h3>' +
+        '<button class="mini-btn" type="button" data-copy="' + i + '" data-label="انسخ">انسخ</button></div>' +
+        '<p class="when">' + esc(s.when) + '</p>' +
+        '<pre class="txt">' + esc(s.text) + '</pre>' +
+        '<p class="why"><b>ليه:</b> ' + esc(s.why) + '</p></article>';
+    }).join('');
+    $('allrow').hidden = false;
+  }
+
+  function copyText(text, btn) {
+    var label = btn.getAttribute('data-label') || btn.textContent;
+    btn.setAttribute('data-label', label);
+    var done = function () { btn.textContent = 'اتنسخ ✓'; btn.classList.add('copied'); setTimeout(function () { btn.textContent = label; btn.classList.remove('copied'); }, 1600); };
+    var fallback = function () {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) { }
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { fallback(); done(); });
+    else { fallback(); done(); }
+  }
+
+  function doPrint() {
+    if (!last) render(build(readForm()));
+    window.print();
+  }
+
+  document.addEventListener('click', function (e) {
+    var tone = e.target.closest('.tone');
+    if (tone) { document.querySelectorAll('.tone').forEach(function (b) { b.classList.toggle('on', b === tone); }); if (last) render(build(readForm())); return; }
+    if (e.target.closest('#btn-build')) { render(build(readForm())); return; }
+    if (e.target.closest('#btn-again')) { variant = (variant + 1) % 5; render(build(readForm())); return; }
+    if (e.target.closest('#btn-print')) { doPrint(); return; }
+    var cp = e.target.closest('[data-copy]');
+    if (cp) {
+      var k = cp.getAttribute('data-copy');
+      if (k === 'all') { copyText(last ? last.all : '', cp); return; }
+      if (last && last.stages[+k]) copyText(last.stages[+k].text, cp);
+    }
+  });
+
+  ['f-store', 'f-product', 'f-days', 'f-ship', 'f-policy'].forEach(function (id) {
+    var el = $(id);
+    if (el) el.addEventListener('change', function () { if (last) render(build(readForm())); });
+  });
+
+  render(build(readForm()));
+})();
+</script>
+</body>
+</html>

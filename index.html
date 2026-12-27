@@ -289,7 +289,7 @@ a{color:var(--brand2)}
       var g = fill(pick(GREET[f.tone], seed + i), data);
       var body = fill(s.body[(f.variant + i) % s.body.length], data);
       var close = fill(pick(CLOSE[f.tone], seed + i + 3), data);
-      return { key: s.key, label: s.label, when: s.when, why: s.why, text: g + '\n' + body + '\n' + close };
+      return { key: s.key, label: s.label, when: s.when, why: s.why, text: g + '\n' + body + '\n' + close + '\n— ' + f.store };
     });
     return {
       store: f.store, product: f.product, stages: stages,
